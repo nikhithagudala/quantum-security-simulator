@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QSecure | Quantum Security Dashboard</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">Q</span><span>QSecure<small>QUANTUM SECURITY</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#communication"><span>✉</span> Secure communication</a>
+      <a class="nav-link" href="#agent"><span>◈</span> AI security agent</a>
+      <a class="nav-link" href="#monitoring"><span>◉</span> Threat monitoring</a>
+      <a class="nav-link" href="#how-it-works"><span>⌘</span> How it works</a>
+      <a class="nav-link" href="#activity"><span>☷</span> Activity logs</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-shield">✓</div><strong>Security first</strong><p>Secrets stay in the backend. This dashboard shows outcomes, not cryptographic keys.</p></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">SECURITY OPERATIONS</div><h1>Quantum Security Dashboard</h1></div><div class="api-pill"><i id="statusDot"></i><span id="apiStatus">Checking backend</span></div></header>
+
+    <section id="dashboard" class="page-section">
+      <div class="welcome"><div><div class="eyebrow">OVERVIEW</div><h2>Secure communication, clearly monitored.</h2><p>Monitor hybrid key establishment, authenticated message delivery and security-agent findings.</p></div><a class="button button-primary" href="#communication">Start a secure session <span>→</span></a></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Overall security</span><span class="stat-icon blue">◇</span></div><strong id="securityStatus">Not run</strong><small id="securityHint">Run a communication session to update</small></article>
+        <article class="stat-card"><div class="stat-top"><span>AI security agent</span><span class="stat-icon purple">◈</span></div><strong id="agentStatus">Idle</strong><small>Local security analysis</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Communication sessions</span><span class="stat-icon cyan">↔</span></div><strong id="sessionCount">0</strong><small>Sessions processed in this run</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Rejected sessions</span><span class="stat-icon orange">!</span></div><strong id="rejectedCount">0</strong><small>Blocked by security checks</small></article>
+      </div>
+      <div class="two-col">
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">LIVE OVERVIEW</div><h3>Communication health</h3></div><span class="tag tag-blue">Backend linked</span></div><div class="health-list"><div><span class="health-dot" id="backendDot"></span><span>Backend API</span><b id="backendHealth">Checking</b></div><div><span class="health-dot neutral" id="cryptoDot"></span><span>ML-KEM dependency</span><b id="cryptoHealth">Checking</b></div><div><span class="health-dot neutral" id="eveDot"></span><span>Eve monitoring</span><b id="eveHealth">Ready for simulation</b></div><div><span class="health-dot neutral" id="integrityDot"></span><span>Message integrity</span><b id="integrityHealth">Awaiting session</b></div></div></article>
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Security events</h3></div><a href="#activity" class="text-link">View logs →</a></div><div id="recentEvents" class="event-list"><p class="muted">No events yet. Start a session to see activity.</p></div></article>
+      </div>
+    </section>
+
+       <section id="communication" class="page-section section-spaced">
+      <div class="section-title"><div><div class="eyebrow">ALICE → BOB</div><h2>Secure communication</h2><p>Send a test message through the local hybrid security workflow.</p></div><span class="tag tag-green">Educational simulator</span></div>
+      <div class="communication-layout">
+        <article class="panel compose-panel"><label for="message">Message from Alice</label><textarea id="message" maxlength="2000" placeholder="Write a message for Bob..."></textarea><div class="compose-foot"><span id="charCount">0 / 2000</span><span>Message is processed by your local backend</span></div><label class="toggle-row"><input type="checkbox" id="simulateEve"><span class="toggle"></span><span><b>Simulate Eve interception</b><small>Enable an educational intercept-resend disturbance simulation.</small></span></label><button id="sendButton" class="button button-primary full">Encrypt and send message <span>→</span></button><p id="messageStatus" class="inline-status" aria-live="polite">Ready when you are.</p></article>
+        <article class="panel flow-panel"><div class="panel-heading"><div><div class="eyebrow">SESSION FLOW</div><h3>What happens to your message</h3></div></div><div class="mini-flow"><div class="flow-node"><span class="node-icon">A</span><div><b>Alice · Sender</b><small>Message input</small></div></div><div class="flow-connector"></div><div class="flow-node"><span class="node-icon blue-node">Q</span><div><b>Hybrid key establishment</b><small>BB84 + ML-KEM-768 + HKDF</small></div></div><div class="flow-connector"></div><div class="flow-node"><span class="node-icon purple-node">▣</span><div><b>AES-256-GCM</b><small>Encryption + authentication</small></div></div><div class="flow-connector"></div><div class="flow-node"><span class="node-icon green-node">B</span><div><b>Bob · Receiver</b><small>Verify and decrypt</small></div></div></div></article>
+      </div>
+      <article id="sessionResult" class="panel result-panel hidden"><div class="panel-heading"><div><div class="eyebrow">SESSION RESULT</div><h3 id="resultTitle">Communication result</h3></div><span id="resultBadge" class="tag">Pending</span></div><p id="resultMessage"></p><div class="result-metrics" id="resultMetrics"></div><div class="receiver-box"><span class="eyebrow">RECEIVER · BOB</span><p id="receiverMessage">—</p></div><div class="agent-inline"><b>Agent assessment</b><p id="agentSummary"></p><ul id="agentFindings"></ul></div></article>
+      <article class="panel" style="margin-top:20px; overflow-x:auto;">
+        <h3>Qubits produced</h3>
+        <p id="qubit-summary">Send a message to see the qubits.</p>
+        <table style="width:100%; text-align:center;">
+          <thead><tr><th>#</th><th>Alice bit</th><th>Alice basis</th><th>Eve</th><th>Bob basis</th><th>Bob bit</th><th>Result</th></tr></thead>
+          <tbody id="qubit-rows"></tbody>
+        </table>
+      </article>
+    </section>
+
+    <section id="agent" class="page-sec<ul id="agenttion section-spaced"><div class="section-title"><div><div class="eyebrow">AUTOMATED ANALYSIS</div><h2>AI security agent</h2><p>A local decision agent reviews protocol and integrity results after each session.</p></div><span class="tag tag-purple">No external AI API</span></div><article class="panel agent-panel"><div class="agent-avatar">◈</div><div><h3>Local Security Analysis Agent</h3><p>Uses transparent, auditable security rules to interpret QBER, ML-KEM availability and AES-GCM authentication results. It does not send message contents to an external AI service.</p><div class="agent-state"><span class="health-dot" id="agentDot"></span><b id="agentStateText">Waiting for a session</b></div></div></article><div class="two-col agent-columns"><article class="panel"><div class="eyebrow">FINDINGS</div><h3>Latest observations</h3>FindingsMain" class="clean-list"><li>No analysis has been run yet.</li></ul></article><article class="panel"><div class="eyebrow">RECOMMENDATIONS</div><h3>Recommended actions</h3>      <article class="panel" style="margin-top:20px; overflow-x:auto;">
+        <h3>Qubits produced</h3>
+        <p id="qubit-summary">Send a message to see the qubits.</p>
+        <table style="width:100%; text-align:center;">
+          <thead>
+            <tr><th>#</th><th>Alice bit</th><th>Alice basis</th><th>Eve basis</th>
+                <th>Bob basis</th><th>Bob bit</th><th>Result</th></tr>
+          </thead>
+          <tbody id="qubit-rows"></tbody>
+        </table>
+      </article>
+
+    <section id="monitoring" class="page-section section-spaced"><div class="section-title"><div><div class="eyebrow">THREAT MONITORING</div><h2>Threat monitoring</h2><p>Understand what the simulator can and cannot infer from security checks.</p></div></div><div class="two-col"><article class="panel"><div class="eyebrow">BB84 DISTURBANCE CHECK</div><h3>Quantum bit error rate</h3><p class="muted">A sampled QBER above the configured 11% threshold causes the demo session to be rejected.</p><div class="threshold-bar"><span></span></div><div class="threshold-labels"><span>0% · no sampled errors</span><b>11% threshold</b></div><p class="small-note">A high QBER indicates channel disturbance; it does not prove that a specific attacker is present. A low sample does not guarantee that no interception occurred.</p></article><article class="panel"><div class="eyebrow">INTEGRITY CHECK</div><h3>AES-GCM authentication</h3><p>Authenticated decryption verifies that the encrypted message and its associated data have not been modified undetected.</p><div class="status-callout"><span>✓</span><div><b>Reject on verification failure</b><small>Unauthenticated plaintext must not be trusted or displayed.</small></div></div></article></div></section>
+
+    <section id="how-it-works" class="page-section section-spaced"><div class="section-title"><div><div class="eyebrow">SYSTEM EXPLANATION</div><h2>How it works</h2><p>Each stage has a separate responsibility in the hybrid communication design.</p></div></div><div class="steps-grid">
+      <article class="step-card"><span>01</span><h3>Alice creates a message</h3><p>The sender enters plaintext in the local simulator. The message is sent to the Flask backend over the local development connection.</p></article>
+      <article class="step-card"><span>02</span><h3>BB84 key distribution</h3><p>A software model generates random bits and bases, simulates basis sifting and estimates QBER from a test sample. It is not a physical quantum channel.</p></article>
+      <article class="step-card"><span>03</span><h3>Eve disturbance assessment</h3><p>The optional intercept-resend demo can introduce measurement disturbance. If sampled QBER exceeds the threshold, the session is rejected.</p></article>
+      <article class="step-card"><span>04</span><h3>ML-KEM-768 encapsulation</h3><p>ML-KEM-768 establishes a post-quantum shared-secret contribution. The backend verifies that encapsulation and decapsulation agree.</p></article>
+      <article class="step-card"><span>05</span><h3>Hybrid key derivation</h3><p>HKDF-SHA256 combines the BB84-derived material and ML-KEM shared secret into a fresh 256-bit session key.</p></article>
+      <article class="step-card"><span>06</span><h3>AES-256-GCM encryption</h3><p>A fresh nonce and authenticated encryption protect the message and detect unauthorized modification.</p></article>
+      <article class="step-card"><span>07</span><h3>Bob verifies and decrypts</h3><p>The receiver-side demo authenticates the ciphertext and decrypts it. Only a verified message is shown as delivered.</p></article>
+      <article class="step-card"><span>08</span><h3>Security agent reviews</h3><p>The local analysis agent evaluates QBER, key-establishment availability and message authentication, then reports findings and actions.</p></article>
+    </div><div class="disclaimer"><b>Important scope note</b><p>This is an educational local simulator. BB84 is modeled in software, the sender and receiver run within one backend process, and this is not a Gmail integration or a production-certified secure messaging service.</p></div></section>
+
+    <section id="activity" class="page-section section-spaced"><div class="section-title"><div><div class="eyebrow">AUDIT TRAIL</div><h2>Activity logs</h2><p>Recent backend events, with security-relevant outcomes.</p></div><button id="refreshButton" class="button button-ghost">Refresh logs ↻</button></div><article class="panel"><div id="allEvents" class="event-list"><p class="muted">No activity recorded yet.</p></div></article></section>
+    <footer>QSecure · Hybrid Quantum-Safe Communication Simulator <span>Educational demonstration only</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body></html>
