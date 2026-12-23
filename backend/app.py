@@ -138,5 +138,19 @@ def communicate():
         return jsonify({"error": str(exc), "message": "The communication workflow could not complete."}), 503
 
 
+import os
+from flask import send_from_directory
+
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
+
+@app.get("/")
+def show_dashboard():
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+@app.get("/<path:filename>")
+def dashboard_files(filename):
+    return send_from_directory(FRONTEND_DIR, filename)
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)

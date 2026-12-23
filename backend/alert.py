@@ -41,8 +41,8 @@ def _send_text(text):
 
         msg = EmailMessage()
         msg["From"] = sender
-        msg["To"] = os.environ.get("FRIEND_EMAIL", "friend@example.com")        msg["Subject"] = "Message from my secure messaging project"
-        msg.set_content(text)
+        msg["To"] = os.environ.get("FRIEND_EMAIL", "friend@example.com")
+        msg["Subject"] = "Message from my secure messaging project"
 
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
             server.login(sender, password)
