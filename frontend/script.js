@@ -1,4 +1,5 @@
 const API_URL = ["5500", "5501"].includes(location.port) ? "http://127.0.0.1:5000" : "";
+const $ = (id) => document.getElementById(id);
 
 function setDot(id, state) {
   const el = $(id); if (!el) return;

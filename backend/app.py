@@ -1,9 +1,10 @@
 from __future__ import annotations
 from collections import deque
 from datetime import datetime, timezone
+import os
 import uuid
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 from ai_agent import SecurityAgent
@@ -13,18 +14,10 @@ from eve import assess_interception
 from hybrid import derive_hybrid_key
 from mlkem import encapsulate_mlkem768
 from alert import send_alert, send_to_friend
-app = Flask(__name__)
 
-@app.after_request
-def alert_on_block(response):
-    if request.method == "POST" and request.path == "/api/communicate":
-        data = request.get_json(silent=True) or {}
-        print("EMAIL CHECK:", response.status_code, list(data.keys()), flush=True)
-        if response.status_code == 409:
-            send_alert()
-        elif response.status_code == 200 and data.get("message"):
-            send_to_friend(data["message"])
-    return response
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
+
+app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 CORS(app, resources={r"/api/*": {"origins": [
     "http://localhost:5500", "http://127.0.0.1:5500",
@@ -38,14 +31,21 @@ last_agent = {"agent": "Local Security Analysis Agent", "mode": "transparent rul
               "findings": [], "recommended_actions": ["Run a session to begin security analysis."], "timestamp": None}
 
 
+@app.after_request
+def alert_on_block(response):
+    if request.method == "POST" and request.path == "/api/communicate":
+        data = request.get_json(silent=True) or {}
+        print("EMAIL CHECK:", response.status_code, list(data.keys()), flush=True)
+        if response.status_code == 409:
+            send_alert()
+        elif response.status_code == 200 and data.get("message"):
+            send_to_friend(data["message"])
+    return response
+
+
 def log_event(event_type: str, message: str, severity: str = "info") -> None:
     events.appendleft({"time": datetime.now(timezone.utc).isoformat(), "type": event_type,
                        "message": message, "severity": severity})
-
-
-@app.get("/")
-def home():
-    return jsonify({"project": "Quantum Security Simulator", "status": "running", "dashboard": "/api/dashboard"})
 
 
 @app.get("/api/health")
@@ -138,14 +138,10 @@ def communicate():
         return jsonify({"error": str(exc), "message": "The communication workflow could not complete."}), 503
 
 
-import os
-from flask import send_from_directory
-
-FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
-
 @app.get("/")
 def show_dashboard():
     return send_from_directory(FRONTEND_DIR, "index.html")
+
 
 @app.get("/<path:filename>")
 def dashboard_files(filename):
